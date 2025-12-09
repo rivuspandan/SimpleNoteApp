@@ -1,0 +1,89 @@
+*{
+  
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-sizing: border-box;
+  font-family:Roboto; 
+  color: white;
+}
+
+body{
+  background-color: black
+}
+
+
+.bigNoteContainer{
+  margin: 50px 20px;
+}
+
+.smallNoteContainer{
+  margin-bottom: 50px;
+  border: 2px solid white;
+  padding: 15px 20px;
+  border-radius: 20px;
+}
+
+.smallNoteContainer h2{
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.smallNoteContainer .flexContainer{
+  display: flex;
+  justify-content: space-between;
+}
+
+.smallNoteContainer i{
+  margin: 0px 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.overlay{
+  width: 100%;
+  position: fixed;
+  z-index: 9999;
+  
+  ;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #2b2b2b;
+  padding: 20px;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 320px;
+  color: white;
+}
+
+.modal input{
+  margin-top: 20px;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 10px;
+  width: 200px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+
+.actions button {
+  margin-left: 5px;
+  background-color: gray;
+  font-size: 18px;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+.actions .cancelBtn{
+  background-color: red;
+  margin-left: 14px ;
+}
