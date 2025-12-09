@@ -1,0 +1,27 @@
+.bigNoteContainer{
+  margin: 50px 20px;
+}
+
+.smallNoteContainer{
+  margin-bottom: 50px;
+  border: 2px solid white;
+  padding: 15px 20px;
+  border-radius: 20px;
+}
+
+.smallNoteContainer h2{
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.smallNoteContainer .flexContainer{
+  display: flex;
+  justify-content: space-between;
+}
+
+.smallNoteContainer i{
+  margin: 0px 10px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+

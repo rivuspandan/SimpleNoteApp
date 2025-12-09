@@ -1,4 +1,4 @@
-
+import './Notes.css'
 
 export function Notes({ noteArray }) {
     return (
