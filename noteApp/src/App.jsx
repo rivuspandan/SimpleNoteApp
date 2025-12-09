@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Header } from './Pages/mainpage/header'
+import { TitleOverlay } from './Pages/mainpage/TitleOverlay'
 import './App.css'
 
 function App() {
@@ -18,17 +19,7 @@ function App() {
       <Header setShowModal={setShowModal} />
 
       {showModal && (
-
-      <div className="overlay">
-        <div className="modal">
-          <h2>Add a title</h2>
-          <input type="text" placeholder='title'/>
-          <div className="actions">
-            <button className='doneBtn'>Done</button>
-            <button className='cancelBtn' onClick={()=>{setShowModal(false)}}>Cancel</button>
-          </div>
-        </div>
-      </div>
+        <TitleOverlay setShowModal={setShowModal}/>
       ) }
 
       <div className="bigNoteContainer">
