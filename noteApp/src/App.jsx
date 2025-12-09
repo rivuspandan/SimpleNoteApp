@@ -6,7 +6,21 @@ import './App.css'
 
 function App() {
   const [showModal,setShowModal] = useState(false);
-  
+  const [noteArray , setNoteArray] = useState([{
+    id: crypto.randomUUID(),
+    title: 'Example Note Heading',
+    date: '9/12/2025'
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Example Note Heading',
+    date: '9/12/2025'
+  },
+  {
+    id: crypto.randomUUID(),
+    title: 'Example Note Heading',
+    date: '9/12/2025'
+  }]);
   return (
     <>
       <Header setShowModal={setShowModal} />
@@ -15,7 +29,7 @@ function App() {
         <TitleOverlay setShowModal={setShowModal}/>
       ) }
 
-      <Notes />
+      <Notes noteArray={noteArray} setNoteArray={setNoteArray} />
 
     </>
   )
