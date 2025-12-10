@@ -1,7 +1,9 @@
 import { useState } from 'react'
 import { Header } from './Pages/mainpage/header'
 import { TitleOverlay } from './Pages/mainpage/TitleOverlay'
+import { Routes, Route } from 'react-router';
 import { Notes } from './Pages/mainpage/Notes';
+import { MainPage } from './Pages/mainpage/MainPage';
 import './App.css'
 
 function App() {
@@ -23,14 +25,10 @@ function App() {
   }]);
   return (
     <>
-      <Header setShowModal={setShowModal} />
-
-      {showModal && (
-        <TitleOverlay setShowModal={setShowModal} setNoteArray={setNoteArray}/>
-      ) }
-
-      <Notes noteArray={noteArray} />
-
+      <Routes>
+        <Route path='/' element={<MainPage showModal={showModal} setShowModal={setShowModal} noteArray={noteArray} setNoteArray={setNoteArray}/>}></Route>
+      </Routes>
+      
     </>
   )
 }
