@@ -6,8 +6,7 @@ export function MainPage({showModal, setShowModal , setNoteArray , noteArray }){
     return(
         <>
             <Header setShowModal={setShowModal}/>
-            {showModal && <TitleOverlay setShowModal={setShowModal} setNoteArray={setNoteArray}/>}
-            
+            {showModal && <TitleOverlay setShowModal={setShowModal} setNoteArray={setNoteArray}/>}            
             <Notes noteArray={noteArray} />
         </>
     )

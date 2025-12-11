@@ -1,0 +1,20 @@
+.noteHeading{
+    margin: 40px 20px;
+}
+
+.noteHeading h1{
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+textarea:focus {
+  outline: none;
+  border: none; 
+}
+.note textarea{
+    width: 90%;
+    height: 100vh;
+    background-color: black;
+    font-size: 20px;
+    margin-left: 20px;
+}

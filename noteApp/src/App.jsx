@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { Header } from './Pages/mainpage/header'
-import { TitleOverlay } from './Pages/mainpage/TitleOverlay'
-import { Routes, Route } from 'react-router';
-import { Notes } from './Pages/mainpage/Notes';
+import { Routes, Route } from 'react-router-dom';
 import { MainPage } from './Pages/mainpage/MainPage';
+import { NotePage } from './Pages/notepage/NotePage';
 import './App.css'
 
 function App() {
@@ -27,10 +25,14 @@ function App() {
     <>
       <Routes>
         <Route path='/' element={<MainPage showModal={showModal} setShowModal={setShowModal} noteArray={noteArray} setNoteArray={setNoteArray}/>}></Route>
-      </Routes>
-      
+        <Route path='/note' element={<NotePage/>}></Route>
+      </Routes>  
     </>
   )
 }
 
 export default App
+
+
+//note to self: all the components of mainpage are in /Pages/mainpage folder
+// all the components are then used in MainPage.jsx which is routed as home page here
