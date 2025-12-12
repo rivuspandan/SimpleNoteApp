@@ -1,0 +1,48 @@
+.overlay{
+  width: 100%;
+  position: fixed;
+  z-index: 9999;
+  
+  ;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: #2b2b2b;
+  padding: 20px;
+  border-radius: 12px;
+  width: 80%;
+  max-width: 320px;
+  color: white;
+}
+
+.modal input{
+  margin-top: 20px;
+  color: black;
+  padding: 5px 10px;
+  border-radius: 10px;
+  width: 200px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+
+
+.actions button {
+  margin-left: 5px;
+  background-color: gray;
+  font-size: 18px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.actions .cancelBtn{
+  background-color: red;
+  margin-left: 14px ;
+}
