@@ -1,12 +1,19 @@
+import { useNavigate } from 'react-router-dom'
 import './Notes.css'
 
 export function Notes({ noteArray }) {
+    const navigate = useNavigate();
+
+
     return (
         <div className="bigNoteContainer">
             {noteArray.map((note) => {
+                const goToNote = () => {
+                    navigate(`/note/${note.id}`);
+                }
                 return (
                     <div className="smallNoteContainer" key={note.id} >
-                        <h2>{note.title}</h2>
+                        <h2 onClick={goToNote}>{note.title}</h2>
                         <div className="flexContainer">
                             <p>last edited on: {note.date}</p>
                             <div className="iconContainer">

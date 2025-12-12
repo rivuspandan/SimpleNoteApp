@@ -9,23 +9,26 @@ function App() {
   const [noteArray , setNoteArray] = useState([{
     id: 1,
     title: 'Example Note Heading',
-    date: '9/12/2025'
+    date: '9/12/2025',
+    text: 'something'
   },
   {
     id: 2,
     title: 'Example Note Heading',
-    date: '9/12/2025'
+    date: '9/12/2025',
+    text: 'something crazier'
   },
   {
     id: 3,
     title: 'Example Note Heading',
-    date: '9/12/2025'
+    date: '9/12/2025',
+    text:'even crazier shit'
   }]);
   return (
     <>
       <Routes>
         <Route path='/' element={<MainPage showModal={showModal} setShowModal={setShowModal} noteArray={noteArray} setNoteArray={setNoteArray}/>}></Route>
-        <Route path='/note' element={<NotePage/>}></Route>
+        <Route path='/note/:noteId' element={<NotePage noteArray={noteArray} />}></Route>
       </Routes>  
     </>
   )

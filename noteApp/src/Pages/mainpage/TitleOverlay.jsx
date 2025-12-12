@@ -12,7 +12,8 @@ export function TitleOverlay({setShowModal, setNoteArray}) {
         const newNote = {
             id: crypto.randomUUID(),
             title: title,
-            date: '9/12/2025'
+            date: '9/12/2025',
+            text: ''
         }
         setNoteArray(prev => [...prev , newNote]);
         setShowModal(false);
