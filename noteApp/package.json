@@ -1,4 +1,5 @@
-{
+{ 
+  "homepage": "https://rivuspandan.github.io/SimpleNoteApp",
   "name": "noteapp",
   "private": true,
   "version": "0.0.0",
