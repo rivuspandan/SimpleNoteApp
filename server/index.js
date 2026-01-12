@@ -66,7 +66,7 @@ app.get('/api/notes', async (req, res) => {
 })
 
 //update a specific note
-app.put('/api/updateNote/:id', async (req, res) => {
+app.patch('/api/updateNote/:id', async (req, res) => {
     const { id } = req.params;
     const { text } = req.body;
 
