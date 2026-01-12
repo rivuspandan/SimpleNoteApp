@@ -17,22 +17,32 @@ app.get('/' , (req,res)=>{
     })
 });
 
-app.post('/api/newNote' , (req,res)=>{
-    const {id,title,date,text=''} = req.body;
+app.post('/api/newNote' , async (req,res)=>{
+    try{
+        const {title , date , text = ''} = req.body;
 
-    console.log(id,title,date); 
-
-    res
-    .status(201)
-    .json({
-        message: 'Note created',
-        note:{
-            id: id,
-            title: title,
-            date: date,
-            text: text
+        //if they don't send title and date
+        if(!title?.trim() || !date){
+            return res.status(400).json({message: "title and date can't be null fam"});
         }
-    });
+
+        const result = await pool.query(
+            `INSERT INTO notes (title,date,text)
+             VALUES ($1 , $2 , $3)
+             RETURNING id,title,date,text`,
+             [title, date, text]
+        );
+
+        res
+        .status(201)
+        .json({
+            message: "you're good to go",
+            note: result.rows[0]
+        });
+    }catch (err){
+        console.error(err);
+        res.status(500).json({ message: "Database insert failed" });
+    }
 });
 
 
