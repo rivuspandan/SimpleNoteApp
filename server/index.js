@@ -74,7 +74,7 @@ app.patch('/api/updateNote/:id', async (req, res) => {
         if (typeof text !== "string") {
             return res.status(400).json({ message: "text must be a string" });
         }
-        
+
         const result = await pool.query(
             `UPDATE notes 
              SET text = $1 
@@ -98,6 +98,28 @@ app.patch('/api/updateNote/:id', async (req, res) => {
         res.status(500).json({ message: "failed to update note" });
     }
 });
+
+//deleting a specific note
+app.delete('/api/delete/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        console.log('will do something');
+        const result = await pool.query(
+            `DELETE FROM notes
+             WHERE id=$1`,
+            [id]
+        );
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ message: "Note not found" });
+        }
+
+        res.status(200).json({ message: 'successfully deleted the note' })
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: 'failed to delete the note' })
+    }
+})
 
 app.listen(port, () => {
     console.log(`server is listening on ${port}`);
