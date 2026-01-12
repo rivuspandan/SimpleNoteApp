@@ -17,6 +17,7 @@ app.get('/' , (req,res)=>{
     })
 });
 
+//creating new note
 app.post('/api/newNote' , async (req,res)=>{
     try{
         const {title , date , text = ''} = req.body;
@@ -45,6 +46,23 @@ app.post('/api/newNote' , async (req,res)=>{
     }
 });
 
+//Get the notes
+app.get('/api/notes', async(req,res)=>{
+    try{
+        const result = await pool.query(
+            `SELECT id,title,date,text FROM notes`
+        );
+
+        res
+        .status(200)
+        .json({
+            notes: result.rows
+        })
+    }catch(err){
+        console.error(err);
+        res.status(500).json({message: "Failed to get the notes"})
+    }
+})
 
 app.listen(port, ()=>{
     console.log(`server is listening on ${port}`);
