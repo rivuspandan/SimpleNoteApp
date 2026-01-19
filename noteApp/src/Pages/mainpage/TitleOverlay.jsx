@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import axios from 'axios';
 import './TitleOverlay.css'
 
 export function TitleOverlay({setShowModal, setNoteArray}) {
@@ -8,13 +9,18 @@ export function TitleOverlay({setShowModal, setNoteArray}) {
         
     }
     
-    const makeNote = ()=>{
+    const makeNote = async ()=>{
         const newNote = {
-            id: crypto.randomUUID(),
             title: title,
             date: '9/12/2025',
             text: ''
         }
+        try{
+            await axios.post('/api/newNote' , newNote)
+        }catch(err){
+            console.error(err)
+        }
+        
         setNoteArray(prev => [...prev , newNote]);
         setShowModal(false);
     }
