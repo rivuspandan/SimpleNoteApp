@@ -1,13 +1,20 @@
 import { useNavigate } from 'react-router-dom'
+import axios from 'axios';
 import './Notes.css'
 
 export function Notes({ noteArray , setNoteArray }) {
     const navigate = useNavigate();
 
-    const deleteNote = (noteIdToDelete)=>{
+    const deleteNote = async (noteIdToDelete)=>{
         setNoteArray((prev)=>{
            return prev.filter(note => note.id !== noteIdToDelete)
-        })
+        });
+
+        try{
+            await axios.delete(`/api/delete/${noteIdToDelete}`)
+        }catch(err){
+            console.error(err)
+        }
     }
     return (
         <div className="bigNoteContainer">
