@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import { useState } from 'react';
+import axios from 'axios';
 import './NotePage.css'
 
 export function NotePage({noteArray }){
@@ -24,8 +25,13 @@ export function NotePage({noteArray }){
     }
 
     //updating the text when save button is clicked
-    const saveNote = ()=>{
-        toBeDisplayedNoteObject.text = text
+    const saveNote = async ()=>{
+    
+        try{
+            await axios.patch(`/api/updateNote/${toBeDisplayedNoteObject.id}`, {text:text})
+        }catch(err){
+            console.error(err);
+        }
     }
 
 
