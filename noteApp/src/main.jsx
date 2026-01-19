@@ -6,9 +6,8 @@ import App from './App.jsx'
 
 // Use Vite's base URL so routing works both in dev and when deployed
 createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <App />
-    </BrowserRouter>
-  </StrictMode>,
+  <BrowserRouter basename={import.meta.env.BASE_URL}>
+    <App />
+  </BrowserRouter>
+
 )
